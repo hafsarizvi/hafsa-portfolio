@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hafsa Rizvi — Digital Strategist & Content Builder</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1410;
+    --sand: #f5f0e8;
+    --warm-white: #faf8f4;
+    --clay: #c4714a;
+    --terracotta: #d4825a;
+    --deep-brown: #3d2b1f;
+    --light-clay: #ede4d8;
+    --muted: #8a7a6e;
+    --border: rgba(60,40,20,0.11);
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--warm-white); color: var(--ink); overflow-x: hidden; }
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 18px 60px; background: rgba(250,248,244,0.95); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+  .nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; letter-spacing: 0.04em; color: var(--deep-brown); text-decoration: none; }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color .22s; }
+  .nav-links a:hover { color: var(--clay); }
+
+  /* HERO */
+  #hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 80px; overflow: hidden; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 80px 56px 80px 80px; }
+  .hero-eyebrow { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: var(--clay); text-transform: uppercase; margin-bottom: 28px; display: flex; align-items: center; gap: 14px; }
+  .hero-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--clay); }
+  .hero-headline { font-family: 'Cormorant Garamond', serif; font-size: clamp(54px, 5.8vw, 84px); font-weight: 300; line-height: 1.03; color: var(--deep-brown); margin-bottom: 10px; }
+  .hero-headline em { font-style: italic; color: var(--clay); }
+  .hero-sub { font-family: 'Cormorant Garamond', serif; font-size: clamp(17px, 1.7vw, 24px); font-weight: 300; color: var(--muted); margin-bottom: 32px; line-height: 1.45; }
+  .hero-desc { font-size: 15px; line-height: 1.82; color: #5a4a3e; max-width: 450px; margin-bottom: 44px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 48px; }
+  .tag { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; padding: 7px 15px; border-radius: 100px; border: 1px solid var(--border); color: var(--deep-brown); }
+  .tag.filled { background: var(--clay); color: white; border-color: var(--clay); }
+  .hero-cta { display: flex; gap: 16px; align-items: center; }
+  .btn-primary { display: inline-block; padding: 14px 36px; background: var(--deep-brown); color: white; font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-decoration: none; border-radius: 4px; transition: background .25s, transform .2s; }
+  .btn-primary:hover { background: var(--clay); transform: translateY(-2px); }
+  .btn-ghost { display: inline-block; padding: 14px 0; color: var(--deep-brown); font-size: 13px; font-weight: 500; letter-spacing: 0.06em; text-decoration: none; border-bottom: 1.5px solid var(--deep-brown); transition: color .22s, border-color .22s; }
+  .btn-ghost:hover { color: var(--clay); border-color: var(--clay); }
+  .hero-right { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; background: linear-gradient(140deg, var(--light-clay) 0%, #e8d5c4 55%, var(--sand) 100%); }
+  .hero-frame { position: relative; z-index: 2; width: 340px; height: 440px; border-radius: 200px 200px 180px 180px; overflow: hidden; box-shadow: 0 44px 80px rgba(60,30,10,0.24); border: 6px solid rgba(255,255,255,0.72); animation: floatImg 6s ease-in-out infinite; }
+  @keyframes floatImg { 0%,100%{transform:translateY(0) rotate(-1deg)} 50%{transform:translateY(-14px) rotate(1deg)} }
+  .hero-frame-inner { width: 100%; height: 100%; background: linear-gradient(160deg,#d4a882 0%,#c4714a 40%,#7a3510 100%); display: flex; align-items: flex-end; justify-content: center; padding: 24px; }
+  .hero-initials { font-family: 'Cormorant Garamond', serif; font-size: 110px; font-weight: 600; color: rgba(255,255,255,0.2); line-height: 1; letter-spacing: -4px; }
+  .hero-badge { position: absolute; z-index: 5; background: white; border-radius: 14px; padding: 14px 20px; box-shadow: 0 8px 32px rgba(0,0,0,0.11); }
+  .hero-badge.b1 { top: 22%; left: -8%; animation: floatB 5s ease-in-out infinite 0s; }
+  .hero-badge.b2 { bottom: 26%; right: -6%; animation: floatB 5s ease-in-out infinite 2s; }
+  @keyframes floatB { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .badge-lbl { font-size: 10px; color: var(--muted); letter-spacing: 0.09em; text-transform: uppercase; }
+  .badge-val { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: var(--deep-brown); line-height: 1.1; }
+  .badge-note { font-size: 11px; color: var(--clay); font-weight: 500; }
+
+  /* SHARED */
+  section { padding: 100px 80px; }
+  .sec-label { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--clay); margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+  .sec-label::before { content: ''; width: 28px; height: 1px; background: var(--clay); }
+  .sec-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(36px, 4vw, 56px); font-weight: 300; color: var(--deep-brown); line-height: 1.15; margin-bottom: 14px; }
+  .sec-title em { font-style: italic; color: var(--clay); }
+  .sec-sub { font-size: 15px; color: var(--muted); line-height: 1.7; max-width: 540px; margin-bottom: 60px; }
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  /* ABOUT */
+  #about { background: var(--warm-white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .about-text p { font-size: 16px; line-height: 1.85; color: #4a3a2e; margin-bottom: 22px; }
+  .about-text p strong { color: var(--clay); font-weight: 600; }
+  .about-quote { font-family: 'Cormorant Garamond', serif; font-size: 25px; font-style: italic; font-weight: 300; color: var(--deep-brown); line-height: 1.5; border-left: 3px solid var(--clay); padding-left: 26px; margin: 36px 0; }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 32px; }
+  .pill { font-size: 12px; font-weight: 500; padding: 7px 16px; border-radius: 100px; background: var(--light-clay); color: var(--deep-brown); border: 1px solid rgba(196,113,74,0.18); transition: all .2s; cursor: default; }
+  .pill:hover { background: var(--clay); color: white; }
+  .about-right { display: flex; flex-direction: column; gap: 24px; }
+  .about-card { background: var(--sand); border-radius: 16px; padding: 26px 30px; border: 1px solid var(--border); }
+  .about-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; color: var(--deep-brown); margin-bottom: 9px; }
+  .about-card p { font-size: 14px; line-height: 1.7; color: var(--muted); }
+  .cert-list { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+  .cert-list li { font-size: 13px; color: var(--muted); padding-left: 18px; position: relative; }
+  .cert-list li::before { content: '—'; position: absolute; left: 0; color: var(--clay); font-size: 11px; top: 2px; }
+
+  /* WORK */
+  #work { background: var(--sand); }
+  .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .work-card { background: var(--warm-white); border-radius: 22px; overflow: hidden; border: 1px solid var(--border); transition: transform .32s cubic-bezier(.22,.68,0,1.2), box-shadow .32s; }
+  .work-card:hover { transform: translateY(-7px); box-shadow: 0 28px 64px rgba(60,30,10,0.13); }
+  .work-card.featured { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+  .work-cover { position: relative; overflow: hidden; }
+  .work-card:not(.featured) .work-cover { height: 240px; }
+  .work-card.featured .work-cover { min-height: 340px; }
+  .work-cover svg { width: 100%; height: 100%; display: block; }
+  .cover-badge { position: absolute; top: 18px; left: 18px; background: rgba(255,255,255,0.92); border-radius: 100px; padding: 5px 14px; font-size: 10px; font-weight: 600; letter-spacing: 0.09em; text-transform: uppercase; color: var(--deep-brown); backdrop-filter: blur(6px); }
+  .work-body { padding: 30px 32px; }
+  .work-card.featured .work-body { padding: 44px; display: flex; flex-direction: column; justify-content: center; }
+  .work-eyebrow { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--clay); text-transform: uppercase; letter-spacing: 0.13em; margin-bottom: 10px; }
+  .work-title { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--deep-brown); line-height: 1.28; margin-bottom: 12px; }
+  .work-card.featured .work-title { font-size: 28px; }
+  .work-desc { font-size: 14px; line-height: 1.75; color: var(--muted); margin-bottom: 26px; }
+  .work-metrics { display: flex; gap: 28px; flex-wrap: wrap; }
+  .wm-num { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 600; color: var(--clay); line-height: 1; }
+  .wm-label { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+
+  /* IMPACT */
+  #impact { background: var(--warm-white); }
+  .impact-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; }
+  .impact-card { background: var(--sand); border: 1px solid var(--border); border-radius: 18px; padding: 30px 22px; position: relative; overflow: hidden; transition: transform .25s, box-shadow .25s; }
+  .impact-card:hover { transform: translateY(-5px); box-shadow: 0 18px 44px rgba(60,30,10,0.1); }
+  .impact-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: var(--clay); transform: scaleX(0); transition: transform .3s; transform-origin: left; }
+  .impact-card:hover::after { transform: scaleX(1); }
+  .impact-tag { font-family: 'Space Mono', monospace; font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--clay); margin-bottom: 12px; display: block; }
+  .impact-num { font-family: 'Cormorant Garamond', serif; font-size: 46px; font-weight: 600; color: var(--deep-brown); line-height: 1; margin-bottom: 10px; }
+  .impact-num span { color: var(--clay); }
+  .impact-lbl { font-size: 13px; color: var(--muted); line-height: 1.55; }
+
+  /* SKILLS */
+  #skills { background: var(--sand); }
+  .skills-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; }
+  .skill-cluster { margin-bottom: 32px; }
+  .sc-title { font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--clay); margin-bottom: 12px; }
+  .sc-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .sc-pill { font-size: 13px; padding: 7px 15px; border-radius: 8px; background: var(--warm-white); color: var(--deep-brown); border: 1px solid var(--border); }
+  .p-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .p-card { background: var(--warm-white); border-radius: 16px; padding: 26px; border: 1px solid var(--border); }
+  .p-num { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 300; color: var(--clay); margin-bottom: 10px; line-height: 1; }
+  .p-card h4 { font-family: 'Cormorant Garamond', serif; font-size: 19px; font-weight: 600; color: var(--deep-brown); margin-bottom: 7px; }
+  .p-card p { font-size: 13px; line-height: 1.65; color: var(--muted); }
+
+  /* EXPERIENCE */
+  #experience { background: var(--warm-white); }
+  .timeline { position: relative; padding-left: 48px; max-width: 860px; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 1px; background: var(--border); }
+  .tl-item { position: relative; margin-bottom: 52px; }
+  .tl-item::before { content: ''; position: absolute; left: -52px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: var(--clay); border: 2px solid white; box-shadow: 0 0 0 2px var(--clay); }
+  .tl-period { font-family: 'Space Mono', monospace; font-size: 10px; color: var(--clay); letter-spacing: 0.1em; margin-bottom: 5px; }
+  .tl-role { font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 600; color: var(--deep-brown); margin-bottom: 3px; }
+  .tl-company { font-size: 13px; color: var(--muted); font-style: italic; margin-bottom: 13px; }
+  .tl-bullets { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+  .tl-bullets li { font-size: 14px; line-height: 1.65; color: #5a4a3e; padding-left: 18px; position: relative; }
+  .tl-bullets li::before { content: '—'; position: absolute; left: 0; color: var(--clay); }
+
+  /* CONTACT */
+  #contact { background: var(--deep-brown); color: white; padding: 100px 80px; position: relative; overflow: hidden; }
+  #contact::before { content: 'H'; position: absolute; font-family: 'Cormorant Garamond', serif; font-size: 580px; font-weight: 600; color: rgba(255,255,255,0.028); right: -60px; top: 50%; transform: translateY(-50%); line-height: 1; pointer-events: none; }
+  .c-inner { position: relative; z-index: 2; max-width: 720px; }
+  .c-label { font-family: 'Space Mono', monospace; font-size: 11px; letter-spacing: 0.2em; color: #d4825a; text-transform: uppercase; margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+  .c-label::before { content: ''; width: 28px; height: 1px; background: #d4825a; }
+  .c-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(40px, 5vw, 68px); font-weight: 300; color: white; line-height: 1.1; margin-bottom: 22px; }
+  .c-title em { font-style: italic; color: #d4825a; }
+  .c-desc { font-size: 15px; line-height: 1.8; color: rgba(255,255,255,0.56); margin-bottom: 40px; max-width: 480px; }
+  .avail-badge { display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 100px; padding: 10px 20px; margin-bottom: 36px; font-size: 13px; color: rgba(255,255,255,0.76); }
+  .avail-dot { width: 8px; height: 8px; border-radius: 50%; background: #5ecb6a; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(94,203,106,0.4)} 50%{box-shadow:0 0 0 6px rgba(94,203,106,0)} }
+  .c-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 52px; }
+  .c-btn { display: inline-flex; align-items: center; gap: 9px; padding: 14px 30px; border-radius: 6px; font-size: 14px; font-weight: 500; text-decoration: none; letter-spacing: 0.04em; transition: all .24s; }
+  .c-email { background: #d4825a; color: white; }
+  .c-email:hover { background: #c4714a; transform: translateY(-2px); }
+  .c-port { background: transparent; color: white; border: 1px solid rgba(255,255,255,0.24); }
+  .c-port:hover { background: rgba(255,255,255,0.08); transform: translateY(-2px); }
+  .c-links { padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.08); display: flex; gap: 32px; flex-wrap: wrap; align-items: center; }
+  .c-links span { font-size: 13px; color: rgba(255,255,255,0.35); }
+  .c-links a { font-size: 13px; color: rgba(255,255,255,0.55); text-decoration: none; transition: color .2s; letter-spacing: 0.02em; }
+  .c-links a:hover { color: #d4825a; }
+
+  /* REVEAL */
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .68s ease, transform .68s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .d1{transition-delay:.1s} .d2{transition-delay:.2s} .d3{transition-delay:.3s} .d4{transition-delay:.4s}
+
+  /* RESPONSIVE */
+  @media(max-width:1024px){
+    #hero{grid-template-columns:1fr} .hero-right{display:none} .hero-left{padding:60px 40px}
+    section{padding:72px 40px} .about-grid,.skills-layout{grid-template-columns:1fr;gap:48px}
+    .impact-grid{grid-template-columns:repeat(2,1fr)} .work-grid{grid-template-columns:1fr}
+    .work-card.featured{grid-template-columns:1fr} nav{padding:16px 28px} .nav-links{display:none}
+    #contact{padding:72px 40px} .c-links{flex-direction:column;gap:12px}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Hafsa Rizvi</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#impact">Impact</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow reveal">Storyteller · Strategist · Builder</div>
+    <h1 class="hero-headline reveal d1">Hafsa<br><em>Rizvi</em></h1>
+    <p class="hero-sub reveal d2">Digital Strategist & Content Builder</p>
+    <p class="hero-desc reveal d2">3+ years shaping brand voices across social media, digital campaigns, and written media. From strategy and design to execution and analytics — I build content ecosystems that drive real growth.</p>
+    <div class="tag-row reveal d3">
+      <span class="tag filled">B2B Content Strategy</span>
+      <span class="tag">Social Media</span>
+      <span class="tag">Canva Design</span>
+      <span class="tag">Copywriting</span>
+      <span class="tag">Meta Ads</span>
+      <span class="tag">Brand Voice</span>
+    </div>
+    <div class="hero-cta reveal d4">
+      <a href="#work" class="btn-primary">View My Work</a>
+      <a href="https://www.linkedin.com/in/hafsa-rizvi-603010214/" target="_blank" class="btn-ghost">Let's Connect</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-bg"></div>
+    <div class="hero-frame">
+      <div class="hero-frame-inner"><span class="hero-initials">HR</span></div>
+    </div>
+    <div class="hero-badge b1">
+      <div class="badge-lbl">Experience</div>
+      <div class="badge-val">3+</div>
+      <div class="badge-note">Years in Digital</div>
+    </div>
+    <div class="hero-badge b2">
+      <div class="badge-lbl">Clients Served</div>
+      <div class="badge-val">10+</div>
+      <div class="badge-note">Across Industries</div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-label reveal">About</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <h2 class="sec-title reveal">The person behind<br>the <em>strategy</em></h2>
+      <p class="reveal d1">I am Hafsa — a <strong>storyteller, strategist, and content builder</strong> based in Sri Lanka. My path into digital marketing was never linear. It started with a love for writing, sharpened through competitive debating where I learned that the right words at the right moment change everything, and evolved into a full-cycle content career spanning strategy, design, copywriting, and campaign management.</p>
+      <p class="reveal d2">As <strong>Head of Marketing</strong> at a corporate training and business education company, I build brand presences from scratch — LinkedIn content ecosystems, Meta ad campaigns, email marketing, and stakeholder communications. Before that, I spent nearly two years simultaneously running content operations for multiple clients across diverse industries at a digital media agency, leading full content cycles from concept to publication.</p>
+      <div class="about-quote reveal d3">"Writing is strategy in disguise. Every word is a decision about what the audience feels next."</div>
+      <p class="reveal d3">Beyond the work, I am an <strong>award-winning short story writer</strong> — Winner of the Future Writers Programme 2025 at the Ceylon Literary and Arts Festival, and a Best of the Net 2026 nominee. My writing has appeared in national and international publications. I believe creative depth makes better strategists, and I bring both to every brief.</p>
+      <div class="skill-pills reveal d4">
+        <span class="pill">Content Strategy</span><span class="pill">Brand Voice</span><span class="pill">Canva Design</span><span class="pill">Meta Ads</span><span class="pill">Copywriting</span><span class="pill">SEO Writing</span><span class="pill">Google Analytics</span><span class="pill">Campaign Management</span><span class="pill">LinkedIn Growth</span><span class="pill">Email Marketing</span><span class="pill">B2B Marketing</span><span class="pill">TOFU/MOFU/BOFU</span><span class="pill">Prosp</span><span class="pill">Notion</span>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="about-card reveal d1">
+        <h4>Based in Sri Lanka</h4>
+        <p>Open to remote opportunities, international freelance projects, and hybrid roles. I have served clients across the Middle East, South Asia, and UK.</p>
+      </div>
+      <div class="about-card reveal d2">
+        <h4>Education and Credentials</h4>
+        <ul class="cert-list">
+          <li>Pearson BTEC HND in Software Engineering — commencing June 2026, Saegis Campus</li>
+          <li>Google Digital Marketing Fundamentals</li>
+          <li>HubSpot SEO Certification — Feb 2025</li>
+          <li>Google AI Agents Intensive — Dec 2025</li>
+          <li>Canva: Marketing, Graphic Design Essentials, Human-Centered Design</li>
+          <li>Foundations of Project Management — Google</li>
+          <li>Doha Debates Ambassador 2025</li>
+        </ul>
+      </div>
+      <div class="about-card reveal d3">
+        <h4>Published Writer and Award Winner</h4>
+        <p>Winner, Future Writers Programme 2025 — Ceylon Literary and Arts Festival. Best of the Net Nominee 2026, Non-Fiction. Top 10 Best Writer, Colombo District. Published bylines in national media covering technology, startups, and innovation.</p>
+      </div>
+      <div class="about-card reveal d4">
+        <h4>Debater and Public Speaker</h4>
+        <p>2nd Runner-Up and Top 10 Speaker — WSDS Debating. Runner-Up — Royal Institute Interact Club Debate. Persuasive communication is the foundation of everything I build professionally.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- WORK — 5 cards after audit merge -->
+<section id="work">
+  <div class="sec-label reveal">Featured Work</div>
+  <h2 class="sec-title reveal">Where strategy<br>meets <em>execution</em></h2>
+  <p class="sec-sub reveal d1">A curated selection of projects and deliverables — with real metrics and outcomes.</p>
+
+  <div class="work-grid">
+
+    <!-- ① FEATURED: Brand Building from Zero -->
+    <div class="work-card featured reveal">
+      <div class="work-cover">
+        <svg viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="height:100%">
+          <defs>
+            <linearGradient id="ga" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#2d1a0e"/>
+              <stop offset="100%" stop-color="#5c2e10"/>
+            </linearGradient>
+          </defs>
+          <rect width="560" height="340" fill="url(#ga)"/>
+          <!-- subtle grid -->
+          <line x1="0" y1="85" x2="560" y2="85" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+          <line x1="0" y1="170" x2="560" y2="170" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+          <line x1="0" y1="255" x2="560" y2="255" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+          <line x1="112" y1="0" x2="112" y2="340" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+          <line x1="280" y1="0" x2="280" y2="340" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+          <line x1="448" y1="0" x2="448" y2="340" stroke="rgba(255,255,255,0.035)" stroke-width="1"/>
+          <!-- rising bars -->
+          <rect x="52"  y="260" width="38" height="50"  rx="5" fill="rgba(196,113,74,0.2)"/>
+          <rect x="106" y="228" width="38" height="82"  rx="5" fill="rgba(196,113,74,0.3)"/>
+          <rect x="160" y="192" width="38" height="118" rx="5" fill="rgba(196,113,74,0.42)"/>
+          <rect x="214" y="152" width="38" height="158" rx="5" fill="rgba(196,113,74,0.55)"/>
+          <rect x="268" y="105" width="38" height="205" rx="5" fill="rgba(196,113,74,0.72)"/>
+          <rect x="322" y="58"  width="38" height="252" rx="5" fill="#c4714a"/>
+          <!-- trend line -->
+          <polyline points="71,255 125,222 179,185 233,145 287,98 341,50" fill="none" stroke="#e8956a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="71"  cy="255" r="4.5" fill="#e8956a"/>
+          <circle cx="125" cy="222" r="4.5" fill="#e8956a"/>
+          <circle cx="179" cy="185" r="4.5" fill="#e8956a"/>
+          <circle cx="233" cy="145" r="4.5" fill="#e8956a"/>
+          <circle cx="287" cy="98"  r="4.5" fill="#e8956a"/>
+          <circle cx="341" cy="50"  r="7"   fill="white"/>
+          <!-- callout on peak -->
+          <rect x="352" y="34" width="94" height="26" rx="7" fill="rgba(255,255,255,0.13)"/>
+          <text x="399" y="51" font-family="DM Sans,sans-serif" font-size="11.5" fill="white" text-anchor="middle">1,000+ / day</text>
+          <!-- stat pill right side -->
+          <rect x="420" y="100" width="118" height="66" rx="12" fill="#c4714a" opacity="0.92"/>
+          <text x="479" y="133" font-family="Georgia,serif" font-size="28" font-weight="bold" fill="white" text-anchor="middle">200+</text>
+          <text x="479" y="153" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(255,255,255,0.78)" text-anchor="middle">followers · month 1</text>
+          <!-- emails / meta ads icons abstracted -->
+          <rect x="420" y="185" width="54" height="54" rx="10" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+          <text x="447" y="218" font-family="DM Sans,sans-serif" font-size="9" fill="rgba(255,255,255,0.35)" text-anchor="middle">Meta</text>
+          <text x="447" y="230" font-family="DM Sans,sans-serif" font-size="9" fill="rgba(255,255,255,0.35)" text-anchor="middle">Ads</text>
+          <rect x="484" y="185" width="54" height="54" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <text x="511" y="218" font-family="DM Sans,sans-serif" font-size="9" fill="rgba(255,255,255,0.3)" text-anchor="middle">Email</text>
+          <text x="511" y="230" font-family="DM Sans,sans-serif" font-size="9" fill="rgba(255,255,255,0.3)" text-anchor="middle">Mktg</text>
+          <!-- zero baseline label -->
+          <text x="52" y="325" font-family="Space Mono,monospace" font-size="9" fill="rgba(255,255,255,0.22)">Day 1 — zero presence</text>
+          <text x="322" y="325" font-family="Space Mono,monospace" font-size="9" fill="rgba(232,149,106,0.6)">Day 90</text>
+        </svg>
+        <span class="cover-badge">Current Role</span>
+      </div>
+      <div class="work-body">
+        <div class="work-eyebrow">Brand Building from Zero</div>
+        <h3 class="work-title">LinkedIn presence built from scratch to 1,000+ daily impressions in under 90 days</h3>
+        <p class="work-desc">Inherited a brand with no digital footprint. Built from scratch: full content strategy, visual identity, post cadence, Meta Ads setup, Mailchimp email marketing for a 200+ subscriber list, and stakeholder communications. Published 10+ data-driven statistical posts monthly, generating consistent inbound inquiries for corporate training and business education programs.</p>
+        <div class="work-metrics">
+          <div><div class="wm-num">200+</div><div class="wm-label">LinkedIn followers<br>in first month</div></div>
+          <div><div class="wm-num">1,000+</div><div class="wm-label">Daily impressions<br>generated</div></div>
+          <div><div class="wm-num">10+</div><div class="wm-label">Posts published<br>monthly</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ② Multi-Client Agency Operations -->
+    <div class="work-card reveal d1">
+      <div class="work-cover">
+        <svg viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="height:100%">
+          <defs>
+            <linearGradient id="gb" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#12100e"/>
+              <stop offset="100%" stop-color="#221a12"/>
+            </linearGradient>
+          </defs>
+          <rect width="480" height="240" fill="url(#gb)"/>
+          <!-- 7 industry tiles in two rows -->
+          <rect x="20"  y="24" width="72" height="68" rx="10" fill="rgba(196,113,74,0.14)"  stroke="rgba(196,113,74,0.32)"  stroke-width="1"/>
+          <text x="56"  y="62" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(232,149,106,0.85)" text-anchor="middle">Food &amp;</text>
+          <text x="56"  y="76" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(232,149,106,0.85)" text-anchor="middle">Beverage</text>
+          <rect x="104" y="24" width="72" height="68" rx="10" fill="rgba(122,158,126,0.14)" stroke="rgba(122,158,126,0.3)"  stroke-width="1"/>
+          <text x="140" y="62" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(160,200,160,0.85)" text-anchor="middle">Media</text>
+          <rect x="188" y="24" width="72" height="68" rx="10" fill="rgba(201,137,122,0.14)" stroke="rgba(201,137,122,0.3)" stroke-width="1"/>
+          <text x="224" y="62" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(220,155,140,0.85)" text-anchor="middle">Cosmetics</text>
+          <rect x="272" y="24" width="72" height="68" rx="10" fill="rgba(201,168,76,0.14)"  stroke="rgba(201,168,76,0.3)"  stroke-width="1"/>
+          <text x="308" y="62" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(220,188,100,0.85)" text-anchor="middle">Culture</text>
+          <rect x="356" y="24" width="72" height="68" rx="10" fill="rgba(120,110,170,0.14)" stroke="rgba(140,130,190,0.28)" stroke-width="1"/>
+          <text x="392" y="56" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(170,160,210,0.85)" text-anchor="middle">Corporate</text>
+          <text x="392" y="70" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(170,160,210,0.85)" text-anchor="middle">Sector</text>
+          <!-- second row stats -->
+          <rect x="20" y="108" width="200" height="76" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+          <text x="120" y="148" font-family="Georgia,serif" font-size="38" font-weight="bold" fill="#c4714a" text-anchor="middle">7</text>
+          <text x="120" y="170" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(255,255,255,0.38)" text-anchor="middle">concurrent client accounts</text>
+          <rect x="232" y="108" width="110" height="76" rx="10" fill="rgba(196,113,74,0.1)" stroke="rgba(196,113,74,0.22)" stroke-width="1"/>
+          <text x="287" y="146" font-family="Georgia,serif" font-size="26" font-weight="bold" fill="rgba(232,149,106,0.92)" text-anchor="middle">38+</text>
+          <text x="287" y="163" font-family="DM Sans,sans-serif" font-size="9"  fill="rgba(255,255,255,0.35)" text-anchor="middle">posts + stories</text>
+          <text x="287" y="175" font-family="DM Sans,sans-serif" font-size="9"  fill="rgba(255,255,255,0.35)" text-anchor="middle">per client / month</text>
+          <rect x="354" y="108" width="106" height="76" rx="10" fill="rgba(122,158,126,0.08)" stroke="rgba(122,158,126,0.2)" stroke-width="1"/>
+          <text x="407" y="146" font-family="Georgia,serif" font-size="26" font-weight="bold" fill="rgba(140,190,144,0.88)" text-anchor="middle">60+</text>
+          <text x="407" y="163" font-family="DM Sans,sans-serif" font-size="9"  fill="rgba(255,255,255,0.32)" text-anchor="middle">collaborators</text>
+          <text x="407" y="175" font-family="DM Sans,sans-serif" font-size="9"  fill="rgba(255,255,255,0.32)" text-anchor="middle">identified</text>
+          <!-- workflow arrow hint -->
+          <text x="20" y="212" font-family="Space Mono,monospace" font-size="8.5" fill="rgba(255,255,255,0.18)">Research  →  Brief  →  Design  →  Publish  →  Report</text>
+        </svg>
+        <span class="cover-badge">Agency · Multi-Client</span>
+      </div>
+      <div class="work-body">
+        <div class="work-eyebrow">Multi-Industry Content Operations</div>
+        <h3 class="work-title">7 concurrent client accounts — full content cycle across 5 industries, every month</h3>
+        <p class="work-desc">Simultaneously managed social media for clients spanning food and beverage, media, cosmetics, cultural development, and corporate sectors. Led end-to-end cycles: research, concept notes, briefs, mood boards, photographer coordination, post scheduling, and performance reporting. Restructured content calendars adopted by cross-functional teams, reducing errors across accounts.</p>
+        <div class="work-metrics">
+          <div><div class="wm-num">7</div><div class="wm-label">Concurrent client<br>accounts</div></div>
+          <div><div class="wm-num">38+</div><div class="wm-label">Posts and stories<br>per client monthly</div></div>
+          <div><div class="wm-num">60+</div><div class="wm-label">Collaborators<br>identified</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ③ MERGED: B2B Freelance — LinkedIn + IoT + CRO combined -->
+    <div class="work-card reveal d2">
+      <div class="work-cover">
+        <svg viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="height:100%">
+          <defs>
+            <linearGradient id="gc" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#0b1828"/>
+              <stop offset="100%" stop-color="#122036"/>
+            </linearGradient>
+          </defs>
+          <rect width="480" height="240" fill="url(#gc)"/>
+          <!-- world map dots suggestion -->
+          <circle cx="90"  cy="90"  r="3.5" fill="rgba(100,160,220,0.5)"/>
+          <circle cx="200" cy="70"  r="3.5" fill="rgba(100,160,220,0.4)"/>
+          <circle cx="320" cy="80"  r="3.5" fill="rgba(100,160,220,0.45)"/>
+          <circle cx="400" cy="110" r="3.5" fill="rgba(100,160,220,0.35)"/>
+          <line x1="90" y1="90" x2="200" y2="70" stroke="rgba(100,160,220,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="200" y1="70" x2="320" y2="80" stroke="rgba(100,160,220,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+          <line x1="320" y1="80" x2="400" y2="110" stroke="rgba(100,160,220,0.2)" stroke-width="1" stroke-dasharray="3,3"/>
+          <!-- niche tags -->
+          <rect x="20" y="22" width="80" height="26" rx="7" fill="rgba(100,160,220,0.12)" stroke="rgba(100,160,220,0.3)" stroke-width="1"/>
+          <text x="60" y="39" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(140,190,240,0.85)" text-anchor="middle">AI Automation</text>
+          <rect x="110" y="22" width="64" height="26" rx="7" fill="rgba(122,158,126,0.12)" stroke="rgba(122,158,126,0.28)" stroke-width="1"/>
+          <text x="142" y="39" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(140,200,144,0.82)" text-anchor="middle">IoT / Robotics</text>
+          <rect x="184" y="22" width="70" height="26" rx="7" fill="rgba(201,168,76,0.12)" stroke="rgba(201,168,76,0.28)" stroke-width="1"/>
+          <text x="219" y="39" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(220,188,100,0.82)" text-anchor="middle">Shopify CRO</text>
+          <rect x="264" y="22" width="70" height="26" rx="7" fill="rgba(196,113,74,0.12)" stroke="rgba(196,113,74,0.28)" stroke-width="1"/>
+          <text x="299" y="39" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(232,149,106,0.82)" text-anchor="middle">Lead Gen</text>
+          <!-- big stat -->
+          <text x="20" y="115" font-family="Georgia,serif" font-size="56" font-weight="bold" fill="white" opacity="0.93">15K+</text>
+          <text x="20" y="136" font-family="DM Sans,sans-serif" font-size="11" fill="rgba(255,255,255,0.42)">LinkedIn impressions · single account</text>
+          <!-- secondary stats row -->
+          <rect x="20"  y="158" width="96" height="56" rx="10" fill="rgba(100,160,220,0.08)" stroke="rgba(100,160,220,0.2)" stroke-width="1"/>
+          <text x="68" y="184" font-family="Georgia,serif" font-size="20" fill="rgba(140,200,240,0.9)" text-anchor="middle">4–5</text>
+          <text x="68" y="200" font-family="DM Sans,sans-serif" font-size="9"  fill="rgba(255,255,255,0.35)" text-anchor="middle">posts/day</text>
+          <rect x="126" y="158" width="96" height="56" rx="10" fill="rgba(122,158,126,0.08)" stroke="rgba(122,158,126,0.18)" stroke-width="1"/>
+          <text x="174" y="184" font-family="Georgia,serif" font-size="20" fill="rgba(140,200,144,0.88)" text-anchor="middle">60+</text>
+          <text x="174" y="200" font-family="DM Sans,sans-serif" font-size="9"  fill="rgba(255,255,255,0.32)" text-anchor="middle">orgs in DB</text>
+          <rect x="232" y="158" width="96" height="56" rx="10" fill="rgba(196,113,74,0.08)" stroke="rgba(196,113,74,0.18)" stroke-width="1"/>
+          <text x="280" y="184" font-family="Georgia,serif" font-size="20" fill="rgba(232,149,106,0.88)" text-anchor="middle">4+</text>
+          <text x="280" y="200" font-family="DM Sans,sans-serif" font-size="9"  fill="rgba(255,255,255,0.3)" text-anchor="middle">countries</text>
+          <!-- Behance note -->
+          <rect x="360" y="158" width="102" height="56" rx="10" fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+          <text x="411" y="184" font-family="DM Sans,sans-serif" font-size="9"  fill="rgba(255,255,255,0.35)" text-anchor="middle">Published on</text>
+          <text x="411" y="200" font-family="DM Sans,sans-serif" font-size="9"  fill="rgba(255,255,255,0.5)" text-anchor="middle">Behance</text>
+        </svg>
+        <span class="cover-badge">Freelance · B2B</span>
+      </div>
+      <div class="work-body">
+        <div class="work-eyebrow">International Freelance — B2B Content and Design</div>
+        <h3 class="work-title">15,000+ LinkedIn impressions and multi-niche B2B content across four countries</h3>
+        <p class="work-desc">Managed full social media output for B2B clients across AI automation, IoT and robotics, Shopify CRO, and lead generation niches. Generated 15,000+ impressions for one account publishing up to 5 posts and 10 stories daily. Built a 60+ organisation outreach database with email campaigns for an IoT client. Produced conversion-focused content applying TOFU, MOFU, and BOFU frameworks. Carousel designs published on Behance.</p>
+        <div class="work-metrics">
+          <div><div class="wm-num">15K+</div><div class="wm-label">LinkedIn impressions<br>for one account</div></div>
+          <div><div class="wm-num">4</div><div class="wm-label">Niches served<br>concurrently</div></div>
+          <div><div class="wm-num">60+</div><div class="wm-label">Orgs in IoT<br>outreach database</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ④ Published Writing and Journalism -->
+    <div class="work-card reveal d1">
+      <div class="work-cover">
+        <svg viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="height:100%">
+          <defs>
+            <linearGradient id="gd" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#200e0c"/>
+              <stop offset="100%" stop-color="#361614"/>
+            </linearGradient>
+          </defs>
+          <rect width="480" height="240" fill="url(#gd)"/>
+          <!-- large opening quote mark -->
+          <text x="18" y="140" font-family="Georgia,serif" font-size="160" fill="rgba(196,113,74,0.1)">"</text>
+          <!-- manuscript lines -->
+          <rect x="36" y="36"  width="180" height="3" rx="2" fill="rgba(255,255,255,0.14)"/>
+          <rect x="36" y="48"  width="140" height="3" rx="2" fill="rgba(255,255,255,0.09)"/>
+          <rect x="36" y="60"  width="160" height="3" rx="2" fill="rgba(255,255,255,0.09)"/>
+          <rect x="36" y="72"  width="110" height="3" rx="2" fill="rgba(255,255,255,0.07)"/>
+          <rect x="36" y="84"  width="170" height="3" rx="2" fill="rgba(255,255,255,0.07)"/>
+          <!-- award hexagon -->
+          <polygon points="360,30 396,30 414,62 396,94 360,94 342,62" fill="rgba(196,113,74,0.14)" stroke="rgba(196,113,74,0.45)" stroke-width="1.5"/>
+          <text x="378" y="58" font-family="Georgia,serif" font-size="12"  fill="rgba(232,149,106,0.9)" text-anchor="middle">Winner</text>
+          <text x="378" y="75" font-family="DM Sans,sans-serif" font-size="9" fill="rgba(255,255,255,0.42)" text-anchor="middle">CLAF 2025</text>
+          <!-- award 2 -->
+          <polygon points="420,30 448,30 462,56 448,82 420,82 406,56" fill="rgba(196,113,74,0.08)" stroke="rgba(196,113,74,0.3)" stroke-width="1"/>
+          <text x="434" y="54" font-family="DM Sans,sans-serif" font-size="8"  fill="rgba(255,255,255,0.4)" text-anchor="middle">Best of</text>
+          <text x="434" y="66" font-family="DM Sans,sans-serif" font-size="8"  fill="rgba(255,255,255,0.4)" text-anchor="middle">the Net</text>
+          <text x="434" y="78" font-family="DM Sans,sans-serif" font-size="8"  fill="rgba(196,113,74,0.7)" text-anchor="middle">2026</text>
+          <!-- publication pills -->
+          <rect x="36"  y="170" width="120" height="28" rx="8" fill="rgba(196,113,74,0.16)" stroke="rgba(196,113,74,0.35)" stroke-width="1"/>
+          <text x="96"  y="188" font-family="DM Sans,sans-serif" font-size="10.5" fill="rgba(232,149,106,0.88)" text-anchor="middle">Daily Mirror</text>
+          <rect x="166" y="170" width="82"  height="28" rx="8" fill="rgba(196,113,74,0.1)"  stroke="rgba(196,113,74,0.25)" stroke-width="1"/>
+          <text x="207" y="188" font-family="DM Sans,sans-serif" font-size="10.5" fill="rgba(232,149,106,0.72)" text-anchor="middle">Life.LK</text>
+          <rect x="258" y="170" width="100" height="28" rx="8" fill="rgba(196,113,74,0.07)" stroke="rgba(196,113,74,0.18)" stroke-width="1"/>
+          <text x="308" y="188" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(232,149,106,0.6)" text-anchor="middle">The Folklore Review</text>
+          <!-- top 10 note -->
+          <text x="36" y="226" font-family="Space Mono,monospace" font-size="9" fill="rgba(255,255,255,0.22)">Top 10 Best Writer — Colombo District · University of Kelaniya</text>
+        </svg>
+        <span class="cover-badge">Published Work</span>
+      </div>
+      <div class="work-body">
+        <div class="work-eyebrow">Journalism and Creative Writing</div>
+        <h3 class="work-title">Award-winning writer with national and international bylines</h3>
+        <p class="work-desc">Winner of the Future Writers Programme 2025 at the Ceylon Literary and Arts Festival. Best of the Net 2026 Nominee in Non-Fiction. Authored technology articles and feature interviews for national publications under Wijeya Newspapers Ltd — Daily Mirror and Life.LK. Top 10 Best Writer, Colombo District, AISECC Competition at the University of Kelaniya.</p>
+        <div class="work-metrics">
+          <div><div class="wm-num">2025</div><div class="wm-label">CLAF Short Story<br>Winner</div></div>
+          <div><div class="wm-num">2026</div><div class="wm-label">Best of the Net<br>Nominee</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ⑤ Canva and Visual Design -->
+    <div class="work-card reveal d2">
+      <div class="work-cover">
+        <svg viewBox="0 0 480 240" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" style="height:100%">
+          <defs>
+            <linearGradient id="ge" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#181408"/>
+              <stop offset="100%" stop-color="#2a2008"/>
+            </linearGradient>
+          </defs>
+          <rect width="480" height="240" fill="url(#ge)"/>
+          <!-- three carousel preview cards -->
+          <rect x="22"  y="22" width="88" height="116" rx="11" fill="rgba(201,168,76,0.12)"  stroke="rgba(201,168,76,0.32)"  stroke-width="1"/>
+          <rect x="28"  y="30" width="76" height="42"  rx="7"  fill="rgba(201,168,76,0.2)"/>
+          <rect x="28"  y="80" width="56" height="5"   rx="3"  fill="rgba(255,255,255,0.2)"/>
+          <rect x="28"  y="91" width="68" height="5"   rx="3"  fill="rgba(255,255,255,0.12)"/>
+          <rect x="28"  y="102" width="46" height="5"  rx="3"  fill="rgba(255,255,255,0.1)"/>
+          <rect x="28"  y="113" width="60" height="5"  rx="3"  fill="rgba(255,255,255,0.08)"/>
+
+          <rect x="122" y="22" width="88" height="116" rx="11" fill="rgba(196,113,74,0.12)"  stroke="rgba(196,113,74,0.3)"   stroke-width="1"/>
+          <rect x="128" y="30" width="76" height="42"  rx="7"  fill="rgba(196,113,74,0.22)"/>
+          <rect x="128" y="80" width="60" height="5"   rx="3"  fill="rgba(255,255,255,0.2)"/>
+          <rect x="128" y="91" width="44" height="5"   rx="3"  fill="rgba(255,255,255,0.12)"/>
+          <rect x="128" y="102" width="66" height="5"  rx="3"  fill="rgba(255,255,255,0.1)"/>
+          <rect x="128" y="113" width="36" height="5"  rx="3"  fill="rgba(255,255,255,0.08)"/>
+
+          <rect x="222" y="22" width="88" height="116" rx="11" fill="rgba(90,122,94,0.12)"   stroke="rgba(90,122,94,0.3)"    stroke-width="1"/>
+          <rect x="228" y="30" width="76" height="42"  rx="7"  fill="rgba(90,122,94,0.22)"/>
+          <rect x="228" y="80" width="52" height="5"   rx="3"  fill="rgba(255,255,255,0.2)"/>
+          <rect x="228" y="91" width="68" height="5"   rx="3"  fill="rgba(255,255,255,0.12)"/>
+          <rect x="228" y="102" width="42" height="5"  rx="3"  fill="rgba(255,255,255,0.1)"/>
+          <rect x="228" y="113" width="58" height="5"  rx="3"  fill="rgba(255,255,255,0.08)"/>
+
+          <!-- right side stat pills -->
+          <rect x="326" y="22" width="134" height="54" rx="11" fill="rgba(201,168,76,0.14)" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
+          <text x="393" y="50" font-family="Georgia,serif" font-size="26" font-weight="bold" fill="rgba(220,195,110,0.94)" text-anchor="middle">4+</text>
+          <text x="393" y="66" font-family="DM Sans,sans-serif" font-size="9" fill="rgba(255,255,255,0.38)" text-anchor="middle">countries served</text>
+
+          <rect x="326" y="84" width="134" height="54" rx="11" fill="rgba(201,168,76,0.08)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
+          <text x="393" y="112" font-family="Georgia,serif" font-size="26" font-weight="bold" fill="rgba(220,195,110,0.7)" text-anchor="middle">47+</text>
+          <text x="393" y="128" font-family="DM Sans,sans-serif" font-size="9" fill="rgba(255,255,255,0.32)" text-anchor="middle">Behance views</text>
+
+          <!-- niche tags bottom -->
+          <rect x="22"  y="154" width="420" height="62" rx="10" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          <text x="38" y="176" font-family="DM Sans,sans-serif" font-size="10" fill="rgba(255,255,255,0.32)">Niches</text>
+          <rect x="82"  y="163" width="72"  height="20" rx="5" fill="rgba(100,160,220,0.1)"/>
+          <text x="118" y="177" font-family="DM Sans,sans-serif" font-size="9" fill="rgba(140,190,240,0.75)" text-anchor="middle">AI Automation</text>
+          <rect x="162" y="163" width="72"  height="20" rx="5" fill="rgba(122,158,126,0.1)"/>
+          <text x="198" y="177" font-family="DM Sans,sans-serif" font-size="9" fill="rgba(140,200,144,0.72)" text-anchor="middle">Shopify CRO</text>
+          <rect x="242" y="163" width="72"  height="20" rx="5" fill="rgba(201,168,76,0.1)"/>
+          <text x="278" y="177" font-family="DM Sans,sans-serif" font-size="9" fill="rgba(220,190,110,0.7)" text-anchor="middle">Cold Email</text>
+          <rect x="322" y="163" width="72"  height="20" rx="5" fill="rgba(196,113,74,0.1)"/>
+          <text x="358" y="177" font-family="DM Sans,sans-serif" font-size="9" fill="rgba(232,149,106,0.7)" text-anchor="middle">IoT / Robotics</text>
+          <!-- tools note -->
+          <text x="38" y="205" font-family="Space Mono,monospace" font-size="8.5" fill="rgba(255,255,255,0.2)">Canva · UI/UX Wireframes · LinkedIn Banners · Carousels</text>
+        </svg>
+        <span class="cover-badge">Visual Design</span>
+      </div>
+      <div class="work-body">
+        <div class="work-eyebrow">Canva Design and Visual Strategy</div>
+        <h3 class="work-title">LinkedIn carousel designs and brand visuals for B2B clients across four countries</h3>
+        <p class="work-desc">Designed branded LinkedIn carousel posts, lead magnet graphics, article covers, LinkedIn banners, and UI wireframes for international clients in the UAE, Saudi Arabia, UK, and Sri Lanka. Work published on Behance, spanning AI automation, Shopify CRO, cold email outreach, and IoT niches.</p>
+        <div class="work-metrics">
+          <div><div class="wm-num">4+</div><div class="wm-label">Countries served<br>as a designer</div></div>
+          <div><div class="wm-num">47+</div><div class="wm-label">Behance portfolio<br>views</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- IMPACT -->
+<section id="impact">
+  <div class="sec-label reveal">Impact</div>
+  <h2 class="sec-title reveal">Numbers that <em>matter</em></h2>
+  <p class="sec-sub reveal d1">Measurable outcomes across every role and project I have touched.</p>
+  <div class="impact-grid">
+    <div class="impact-card reveal">
+      <span class="impact-tag">Organic Growth</span>
+      <div class="impact-num">200<span>+</span></div>
+      <div class="impact-lbl">LinkedIn page followers built in month one from a brand with zero prior presence</div>
+    </div>
+    <div class="impact-card reveal d1">
+      <span class="impact-tag">Daily Reach</span>
+      <div class="impact-num">1K<span>+</span></div>
+      <div class="impact-lbl">Daily impressions generated consistently through organic content strategy alone</div>
+    </div>
+    <div class="impact-card reveal d2">
+      <span class="impact-tag">Freelance</span>
+      <div class="impact-num">15K<span>+</span></div>
+      <div class="impact-lbl">LinkedIn impressions for a single freelance client brand account at peak output</div>
+    </div>
+    <div class="impact-card reveal d3">
+      <span class="impact-tag">Agency Work</span>
+      <div class="impact-num">7</div>
+      <div class="impact-lbl">Client accounts simultaneously managed across five distinct industries</div>
+    </div>
+    <div class="impact-card reveal d1">
+      <span class="impact-tag">Experience</span>
+      <div class="impact-num">3<span>+</span></div>
+      <div class="impact-lbl">Years of full-cycle content operations from research to performance analytics</div>
+    </div>
+    <div class="impact-card reveal d2">
+      <span class="impact-tag">Recognition</span>
+      <div class="impact-num">2</div>
+      <div class="impact-lbl">Major writing recognitions — CLAF Winner 2025 and Best of the Net Nominee 2026</div>
+    </div>
+    <div class="impact-card reveal d3">
+      <span class="impact-tag">Outreach</span>
+      <div class="impact-num">60<span>+</span></div>
+      <div class="impact-lbl">Organisations and collaborators identified and contacted for client campaigns</div>
+    </div>
+    <div class="impact-card reveal">
+      <span class="impact-tag">Global Reach</span>
+      <div class="impact-num">4<span>+</span></div>
+      <div class="impact-lbl">Countries served as a freelance content strategist and visual designer</div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-label reveal">Skills and Personality</div>
+  <h2 class="sec-title reveal">How I think and<br><em>what I bring</em></h2>
+  <div class="skills-layout">
+    <div>
+      <div class="skill-cluster reveal">
+        <div class="sc-title">Marketing and Strategy</div>
+        <div class="sc-pills">
+          <span class="sc-pill">Full-funnel Strategy</span><span class="sc-pill">Campaign Management</span><span class="sc-pill">Meta Ads</span><span class="sc-pill">Audience Segmentation</span><span class="sc-pill">Brand Positioning</span><span class="sc-pill">B2B Content Marketing</span><span class="sc-pill">Cold Outreach</span><span class="sc-pill">Content Calendar</span>
+        </div>
+      </div>
+      <div class="skill-cluster reveal d1">
+        <div class="sc-title">Writing and Storytelling</div>
+        <div class="sc-pills">
+          <span class="sc-pill">Copywriting</span><span class="sc-pill">Long-form Writing</span><span class="sc-pill">Press Releases</span><span class="sc-pill">Editorial Content</span><span class="sc-pill">SEO Writing</span><span class="sc-pill">Feature Journalism</span><span class="sc-pill">Creative Fiction</span>
+        </div>
+      </div>
+      <div class="skill-cluster reveal d2">
+        <div class="sc-title">Design and Visual</div>
+        <div class="sc-pills">
+          <span class="sc-pill">Canva (Advanced)</span><span class="sc-pill">Social Media Creatives</span><span class="sc-pill">LinkedIn Carousels</span><span class="sc-pill">UI/UX Wireframing</span><span class="sc-pill">Presentation Design</span><span class="sc-pill">Adobe Suite</span><span class="sc-pill">Figma (Familiar)</span>
+        </div>
+      </div>
+      <div class="skill-cluster reveal d3">
+        <div class="sc-title">Analytics and Tools</div>
+        <div class="sc-pills">
+          <span class="sc-pill">Meta Insights</span><span class="sc-pill">Google Analytics</span><span class="sc-pill">Buffer</span><span class="sc-pill">Mailchimp</span><span class="sc-pill">Google Sheets</span><span class="sc-pill">Notion</span><span class="sc-pill">Prosp</span><span class="sc-pill">WordPress</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <p class="sec-sub reveal" style="margin-bottom:28px;">Four things that define how I work — beyond the job description.</p>
+      <div class="p-grid">
+        <div class="p-card reveal">
+          <div class="p-num">01</div>
+          <h4>The Strategist</h4>
+          <p>I do not just create content — I build systems. From content calendars to performance reports, I think in frameworks and measure what matters.</p>
+        </div>
+        <div class="p-card reveal d1">
+          <div class="p-num">02</div>
+          <h4>The Storyteller</h4>
+          <p>Award-winning writer by nature, marketer by craft. The best strategies live in a good story — and every brand has one worth telling.</p>
+        </div>
+        <div class="p-card reveal d2">
+          <div class="p-num">03</div>
+          <h4>The Executor</h4>
+          <p>I have managed 7 client accounts simultaneously and built brand presences from scratch. High output, zero drop in quality — I follow through.</p>
+        </div>
+        <div class="p-card reveal d3">
+          <div class="p-num">04</div>
+          <h4>The Learner</h4>
+          <p>From Google AI Agents to HubSpot SEO to data science fundamentals — I stay ahead of the curve because curiosity is a professional edge.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<!-- EXPERIENCE -->
+<section id="experience" style="background: var(--sand);">
+  <div class="sec-label reveal">Experience</div>
+  <h2 class="sec-title reveal" style="margin-bottom:56px;">Career <em>journey</em></h2>
+  <div class="timeline">
+
+    <div class="tl-item reveal">
+      <div class="tl-period">Apr 2026 — Present</div>
+      <div class="tl-role">Head of Marketing</div>
+      <div class="tl-company">Corporate Training and Business Education Company, Sri Lanka — Promoted from Digital Media Consultant</div>
+      <ul class="tl-bullets">
+        <li>Built LinkedIn brand page from scratch to 200+ followers in month one, generating 1,000+ daily impressions</li>
+        <li>Research, draft, design, and publish 10+ data-driven statistical posts monthly with consistent inbound inquiries</li>
+        <li>Plan and execute Meta Ads across Facebook and Instagram to drive leads and conversions for service offerings</li>
+        <li>Oversee email marketing via Mailchimp for a 200+ subscriber list; manage PR, partnerships, and stakeholder communications</li>
+        <li>Track and analyse performance using Meta Insights, Google Analytics, and Buffer</li>
+      </ul>
+    </div>
+
+    <div class="tl-item reveal d1">
+      <div class="tl-period">Aug 2025 — Mar 2026</div>
+      <div class="tl-role">Digital Media Consultant</div>
+      <div class="tl-company">Same organisation as above</div>
+      <ul class="tl-bullets">
+        <li>Developed and executed monthly social media content strategies and calendars across Instagram, Facebook, and LinkedIn</li>
+        <li>Created Canva-based visual content aligned with brand identity and monthly campaign themes</li>
+        <li>Designed content plans for business and personal brand portfolios; improved performance through data-informed optimisation</li>
+      </ul>
+    </div>
+
+    <div class="tl-item reveal d1">
+      <div class="tl-period">Mar 2025 — Aug 2025</div>
+      <div class="tl-role">Digital Media Officer (Part Time)</div>
+      <div class="tl-company">Digital Media Agency, Sri Lanka</div>
+      <ul class="tl-bullets">
+        <li>Developed press releases, news bulletins, and global case studies for clients</li>
+        <li>Conceptualised photoshoot ideas and executed social media campaigns across client accounts</li>
+        <li>Managed external communications and client-facing social media channels</li>
+        <li>Created monthly performance reports using advanced Google Sheets for management review</li>
+      </ul>
+    </div>
+
+    <div class="tl-item reveal d2">
+      <div class="tl-period">Nov 2023 — Mar 2025</div>
+      <div class="tl-role">Digital Media Associate (Full Time)</div>
+      <div class="tl-company">Digital Media Agency, Sri Lanka — Role expanded to Officer upon broader responsibilities</div>
+      <ul class="tl-bullets">
+        <li>Simultaneously managed 7 client social media accounts across food and beverage, media, cosmetics, cultural development, and corporate sectors</li>
+        <li>Led end-to-end monthly content cycles: research, concept notes, campaign briefs, mood boards, photographer and videographer coordination</li>
+        <li>Published 8 feed posts and 30 stories per month per client across platforms</li>
+        <li>Introduced a job log system and redesigned content calendars adopted by cross-functional teams of 6 to 7 per brand</li>
+        <li>Identified and outreached 60+ collaborators for a culture and development client; managed online reputation and Google Reviews</li>
+        <li>Drove on-site marketing activations resulting in direct product sales and measurable audience growth</li>
+      </ul>
+    </div>
+
+    <div class="tl-item reveal d2">
+      <div class="tl-period">Mar 2024 — Aug 2025</div>
+      <div class="tl-role">Freelance Content Writer and Canva Visual Designer</div>
+      <div class="tl-company">International B2B Clients — Confidential per NDA</div>
+      <ul class="tl-bullets">
+        <li>Managed one entity's full social media presence generating 15,000+ LinkedIn impressions, publishing up to 4 to 5 posts and 10 story posts daily</li>
+        <li>Created B2B content for AI automation clients, expanding reach to international markets and driving inbound client meetings</li>
+        <li>Designed graphics and wrote accessible content for IoT and robotics clients; built a 60+ organisation outreach database with email campaigns</li>
+        <li>Produced conversion-focused content for Shopify CRO clients across multiple e-commerce niches</li>
+        <li>Applied TOFU, MOFU, BOFU frameworks to guide audiences from awareness to conversion</li>
+      </ul>
+    </div>
+
+    <div class="tl-item reveal d3">
+      <div class="tl-period">Mar 2024 — Present</div>
+      <div class="tl-role">Freelance Writer</div>
+      <div class="tl-company">Wijeya Newspapers Ltd — Life.LK and Daily Mirror</div>
+      <ul class="tl-bullets">
+        <li>Researched and authored articles on trending technology topics for Life.LK</li>
+        <li>Interviewed tech enthusiasts, startups, and professionals for co-authored feature pieces</li>
+        <li>Built credibility through published bylines in national media</li>
+      </ul>
+    </div>
+
+    <div class="tl-item reveal d3">
+      <div class="tl-period">Aug 2023 — Sep 2025</div>
+      <div class="tl-role">Enrollment Officer (Part Time)</div>
+      <div class="tl-company">Achievers Lanka Business School</div>
+      <ul class="tl-bullets">
+        <li>Guided students in course selection with personalised, career-aligned advice</li>
+        <li>Consistently met intake sales targets each enrollment cycle</li>
+        <li>Managed student hotline and coordinated workshops, career guidance, and scholarship programs</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="c-inner">
+    <div class="c-label">Let's Work Together</div>
+    <h2 class="c-title">Ready to build<br>something <em>remarkable?</em></h2>
+    <p class="c-desc">Whether you need a strategic content partner, a B2B content writer, a social media specialist, or a designer who understands brand — I would love to hear from you.</p>
+    <div class="avail-badge">
+      <div class="avail-dot"></div>
+      Available for new opportunities
+    </div>
+    <div class="c-ctas">
+      <a href="mailto:starhafa15@gmail.com" class="c-btn c-email">starhafa15@gmail.com</a>
+      <a href="https://www.behance.net/hafsarizvi1" target="_blank" class="c-btn c-port">View Design Portfolio</a>
+    </div>
+    <div class="c-links">
+      <span>Based in Sri Lanka — open to remote and hybrid roles</span>
+      <a href="https://www.linkedin.com/in/hafsa-rizvi-603010214/" target="_blank">LinkedIn</a>
+      <a href="https://www.behance.net/hafsarizvi1" target="_blank">Behance</a>
+      <a href="https://resilient-mum-8ee.notion.site/Writing-Portfolio-1e9a6b45df6b800cbb08efb4fc0ba58c" target="_blank">Writing Portfolio</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  const els = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('visible'); }), { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(el => io.observe(el));
+  setTimeout(() => { document.querySelectorAll('#hero .reveal').forEach((el,i) => setTimeout(() => el.classList.add('visible'), i*120)); }, 100);
+</script>
+</body>
+</html>
